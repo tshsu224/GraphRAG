@@ -1,0 +1,90 @@
+{
+  "_source": "STARLIGHT_KINGDOM 虛擬導覽作業 (team document, Dec 13 2026): room table, tag table and knowledge-graph figure",
+  "ontology": {
+    "classes": {
+      "Room": {"parent": null, "comment": "One panorama of the iStaging tour"},
+      "Tag": {"parent": null, "comment": "An iStaging tag placed in exactly one room"},
+      "SingleTag": {"parent": "Tag"},
+      "MultiTag": {"parent": "Tag"},
+      "ImageTag": {"parent": "Tag"},
+      "VideoTag": {"parent": "Tag"},
+      "WebTag": {"parent": "Tag"},
+      "PDFTag": {"parent": "Tag"},
+      "Thing": {"parent": null, "comment": "What a tag talks about"},
+      "Facility": {"parent": "Thing", "schema_org": "TouristAttraction"},
+      "Product": {"parent": "Thing", "schema_org": "Product"},
+      "TicketPrice": {"parent": "Thing", "schema_org": "PriceSpecification"}
+    },
+    "relations": {
+      "hotspotTo": {"domain": "Room", "range": "Room", "note": "directed, not symmetric"},
+      "hasTag": {"domain": "Room", "range": "Tag", "note": "every Tag has exactly one Room"},
+      "talksAbout": {"domain": "Tag", "range": "Thing", "note": "super-relation of the six below"},
+      "showsPrice": {"domain": "ImageTag", "range": "TicketPrice", "parent": "talksAbout", "zh": "價格"},
+      "introduces": {"domain": "WebTag", "range": "Thing", "parent": "talksAbout", "zh": "官網介紹"},
+      "regulates": {"domain": "PDFTag", "range": "Facility", "parent": "talksAbout", "zh": "規範"},
+      "showsRide": {"domain": "VideoTag", "range": "Facility", "parent": "talksAbout", "zh": "遊玩影片"},
+      "describes": {"domain": "SingleTag", "range": "Product", "parent": "talksAbout", "zh": "介紹"},
+      "lists": {"domain": "MultiTag", "range": "Product", "parent": "talksAbout", "zh": "列出"},
+      "depicts": {"domain": "Room", "range": "Facility", "note": "proposed addition"},
+      "appearsIn": {"domain": "Thing", "range": "Room", "note": "inferred by rule R3, never entered by hand"}
+    }
+  },
+  "rooms": [
+    {"id": "entrance", "zh": "入口剪票口", "en": "Entrance Gate", "isStart": true,
+     "aliases": ["entrance", "entrance gate", "gate", "start", "入口", "入口剪票口", "剪票口", "起點"]},
+    {"id": "hall", "zh": "大廳（中央廣場）", "en": "Main Hall", "isStart": false,
+     "aliases": ["hall", "main hall", "central plaza", "plaza", "lobby", "大廳", "中央廣場"]},
+    {"id": "coaster_room", "zh": "雲霄飛車", "en": "Roller Coaster area", "isStart": false,
+     "aliases": ["roller coaster", "coaster", "雲霄飛車"]},
+    {"id": "ferris_room", "zh": "摩天輪", "en": "Ferris Wheel area", "isStart": false,
+     "aliases": ["ferris wheel", "ferris", "摩天輪"]},
+    {"id": "giftshop", "zh": "城堡禮品中心", "en": "Castle Gift Shop", "isStart": false,
+     "aliases": ["gift shop", "castle gift shop", "giftshop", "shop", "castle", "城堡禮品中心", "禮品中心", "城堡"]},
+    {"id": "bay", "zh": "星光海灣", "en": "Starlight Bay", "isStart": false,
+     "aliases": ["starlight bay", "bay", "星光海灣", "海灣"]}
+  ],
+  "hotspots": [
+    ["entrance", "hall"],
+    ["hall", "coaster_room"], ["hall", "ferris_room"], ["hall", "giftshop"],
+    ["coaster_room", "hall"], ["coaster_room", "ferris_room"],
+    ["ferris_room", "coaster_room"], ["ferris_room", "hall"], ["ferris_room", "bay"],
+    ["giftshop", "hall"],
+    ["bay", "ferris_room"]
+  ],
+  "tags": [
+    {"id": "t_ticket", "class": "ImageTag", "room": "entrance", "zh": "票價表", "en": "ticket price table"},
+    {"id": "t_web", "class": "WebTag", "room": "entrance", "zh": "樂園官網（票價、設施、吉祥物、禮品中心）", "en": "park website (prices, rides, mascot, gift shop)",
+     "url": "https://claude.ai/artifact/AGw2WRGoatu9trJV9oFEw8"},
+    {"id": "t_coaster_pdf", "class": "PDFTag", "room": "coaster_room", "zh": "雲霄飛車遊玩須知（含免責聲明）", "en": "roller coaster ride rules (with disclaimer)"},
+    {"id": "t_coaster_video", "class": "VideoTag", "room": "coaster_room", "zh": "雲霄飛車遊玩影片（搭乘畫面）", "en": "roller coaster ride video"},
+    {"id": "t_ferris_pdf", "class": "PDFTag", "room": "ferris_room", "zh": "摩天輪遊玩須知", "en": "Ferris wheel ride rules"},
+    {"id": "t_shelf", "class": "SingleTag", "room": "giftshop", "zh": "貨架上的商品介紹", "en": "shelf product introduction", "hasButton": true},
+    {"id": "t_list", "class": "MultiTag", "room": "giftshop", "zh": "米牢鼠系列商品清單", "en": "Mi-Lao-Shu product series list"}
+  ],
+  "things": [
+    {"id": "th_ticket", "class": "TicketPrice", "zh": "門票票價", "en": "ticket prices",
+     "aliases": ["ticket", "tickets", "ticket price", "ticket prices", "price", "prices", "門票", "票價", "門票票價"]},
+    {"id": "th_products", "class": "Product", "zh": "禮品中心商品", "en": "gift shop products",
+     "aliases": ["product", "products", "souvenir", "souvenirs", "merchandise", "gift shop products", "商品", "禮品", "禮品中心商品", "米牢鼠"]},
+    {"id": "th_coaster", "class": "Facility", "zh": "雲霄飛車", "en": "roller coaster",
+     "aliases": ["roller coaster", "coaster", "雲霄飛車"]},
+    {"id": "th_ferris", "class": "Facility", "zh": "摩天輪", "en": "Ferris wheel",
+     "aliases": ["ferris wheel", "ferris", "摩天輪"]}
+  ],
+  "talks_about": [
+    ["t_ticket", "showsPrice", "th_ticket"],
+    ["t_web", "introduces", "th_ticket"],
+    ["t_web", "introduces", "th_products"],
+    ["t_web", "introduces", "th_coaster"],
+    ["t_web", "introduces", "th_ferris"],
+    ["t_coaster_pdf", "regulates", "th_coaster"],
+    ["t_coaster_video", "showsRide", "th_coaster"],
+    ["t_ferris_pdf", "regulates", "th_ferris"],
+    ["t_shelf", "describes", "th_products"],
+    ["t_list", "lists", "th_products"]
+  ],
+  "depicts": [
+    ["coaster_room", "th_coaster"],
+    ["ferris_room", "th_ferris"]
+  ]
+}
